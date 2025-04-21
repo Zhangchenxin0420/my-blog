@@ -1,0 +1,11 @@
+.article {
+    .title-anchor {
+        cursor: pointer;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 1rem;
+    }
+    .title-anchor.active {
+      color: #007bff;
+    }
+}
