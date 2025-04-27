@@ -1,6 +1,10 @@
 const About = () => {
   return(
-    <div className='revealFx'>About</div>
+    <div className='revealFx'>
+      <div className="max-screen">
+      About
+      </div>
+    </div>
   )
 }
 export default About

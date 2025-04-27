@@ -1,3 +1,21 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from {
+      background-position:
+        50% 50%,
+        50% 50%;
+    }
+    to {
+      background-position:
+        350% 50%,
+        350% 50%;
+    }
+  }
+}
+@plugin '@egoist/tailwindcss-icons';
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -5,7 +23,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #1b1718;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -32,7 +50,7 @@ a:hover {
 
 /* 轨道样式 */
 ::-webkit-scrollbar-track {
-  background: #0c0c0c;
+  background: #0c0c0c00;
 }
 
 /* 滑块样式 */
@@ -50,13 +68,17 @@ a:hover {
   font-family: 'text-zhongwen';
   src: url('./assets/fonts/AlibabaPuHuiTi-3-55-Regular.ttf') format('truetype');
 }
+.text-font {
+  font-family: 'text-zhongwen';
+}
+.title-font {
+  font-family: 'title-zhongwen';
+}
 body {
   margin: 0;
-  /* display: flex; */
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #0c0c0c;
   color: #fff;
   font-family: 'text-zhongwen';
 }
@@ -85,7 +107,7 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
+/* @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
     background-color: #ffffff;
@@ -96,7 +118,7 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
-}
+} */
 
 
 .revealFx {
@@ -112,4 +134,12 @@ button:focus-visible {
     mask-size: 1000% 100%;
     filter: blur(0);
   }
+}
+.max-screen {
+  max-width: 1280px;
+  padding-right : 2rem;
+  padding-left : 2rem;
+  padding-top : 6rem;
+  padding-bottom : 6rem;
+  margin : 0 auto
 }

@@ -48,16 +48,16 @@ const Interview = () => {
   ]
   
     return(
-      <div className='revealFx flex justify-center overflow-y-scroll'>
-        <div className="w-[300px] pa-[20px] h-full overflow-y-scroll">
+      <div className='revealFx flex justify-center pt-[100px] pb-[100px]'>
+        <div className="w-[300px] pa-[20px] h-full overflow-y-scroll sticky top-[100px]">
           {
-            catalogueArr.map(item =>
-              <div>
+            catalogueArr.map((item, idx) =>
+              <div key={`interview-${idx}`}>
                 <div className='font-bold'>{item.label}</div>
                 <ul>
                   {
-                    item.children.map(list => 
-                      <li onClick={() =>textChange(item.path + list.path)} className='cursor-pointer'>{list.label}</li>
+                    item.children.map((list, idxx) => 
+                      <li key={`interview-list-${idxx}`} onClick={() =>textChange(item.path + list.path)} className='cursor-pointer'>{list.label}</li>
                     )
                   }
                 </ul>
@@ -65,18 +65,22 @@ const Interview = () => {
             )
           }
         </div>
-        <div className='flex'>
-          <div className="w-[800px] pa-[40px]">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{mdContent}</ReactMarkdown>
-          </div>
-          <div className="w-[200px] px-[20px] h-full overflow-y-scroll top-0">
+        <div className="w-[800px] pa-[40px]">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeRaw]}
+              skipHtml={false}
+            >
+              {mdContent}
+            </ReactMarkdown>
+        </div>
+        <div className="w-[200px] px-[20px] h-full overflow-y-scroll sticky top-[100px]">
             <MarkNav
               className="article whitespace-nowrap"
               source={mdContent}
               headingTopOffset={40} //离顶部的距离
               ordered={false}   //是否显示标题题号1,2等
             />
-          </div>
         </div>
       </div>
     )
