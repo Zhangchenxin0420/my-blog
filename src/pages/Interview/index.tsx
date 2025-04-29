@@ -1,10 +1,7 @@
 import React from 'react';
-import ReactMarkdown from 'react-markdown';
-import MarkNav from 'markdown-navbar';
-import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
-import 'github-markdown-css';
 import './index.css'
+import MarkdownRenderer from '../../components/MarkdownRenderer';
+
 const Interview = () => {
   const [mdContent, setMdContent] = React.useState('')
   React.useEffect(() => {
@@ -46,41 +43,28 @@ const Interview = () => {
       ]
     }
   ]
-  
     return(
-      <div className='revealFx flex justify-center pt-[100px] pb-[100px]'>
-        <div className="w-[300px] pa-[20px] h-full overflow-y-scroll sticky top-[100px]">
-          {
-            catalogueArr.map((item, idx) =>
-              <div key={`interview-${idx}`}>
-                <div className='font-bold'>{item.label}</div>
-                <ul>
-                  {
-                    item.children.map((list, idxx) => 
-                      <li key={`interview-list-${idxx}`} onClick={() =>textChange(item.path + list.path)} className='cursor-pointer'>{list.label}</li>
-                    )
-                  }
-                </ul>
-              </div>
-            )
-          }
-        </div>
-        <div className="w-[800px] pa-[40px]">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeRaw]}
-              skipHtml={false}
-            >
-              {mdContent}
-            </ReactMarkdown>
-        </div>
-        <div className="w-[200px] px-[20px] h-full overflow-y-scroll sticky top-[100px]">
-            <MarkNav
-              className="article whitespace-nowrap"
-              source={mdContent}
-              headingTopOffset={40} //离顶部的距离
-              ordered={false}   //是否显示标题题号1,2等
-            />
+      <div className='revealFx flex justify-center pt-[var(--nav-height)]'>
+        <div className='w-[1300px] flex justify-center'>
+          <div className="w-[250px] px-[20px] h-full overflow-y-scroll sticky top-[100px] docAside">
+            {
+              catalogueArr.map((item, idx) =>
+                <div key={`interview-${idx}`}>
+                  <div className='font-bold mb-2'>{item.label}</div>
+                  <ul>
+                    {
+                      item.children.map((list, idxx) => 
+                        <li key={`interview-list-${idxx}`} onClick={() =>textChange(item.path + list.path)} className='cursor-pointer pl-5 mb-2'>{list.label}</li>
+                      )
+                    }
+                  </ul>
+                </div>
+              )
+            }
+          </div>
+          <div className="markdown-body">
+            <MarkdownRenderer content={mdContent} />
+          </div>
         </div>
       </div>
     )

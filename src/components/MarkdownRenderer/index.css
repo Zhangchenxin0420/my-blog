@@ -1,0 +1,10 @@
+@media (max-width: 1300px) {
+    .tocAside {
+        display: none;
+    }
+}
+@media (max-width: 1050px) {
+    .docAside {
+        display: none;
+    }
+}

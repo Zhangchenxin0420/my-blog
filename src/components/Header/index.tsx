@@ -1,6 +1,5 @@
 
 import './index.css'
-import AnimatedContent from '../AnimatedContent';
 import {
     Navbar,
     NavBody,
@@ -32,6 +31,14 @@ function Header() {
     const darkModeChange = () => {
         const root = document.documentElement;
         root.classList.toggle('dark');
+        const lightTheme = document.getElementById('light-theme');
+        const darkTheme = document.getElementById('dark-theme');
+        if (lightTheme && lightTheme instanceof HTMLStyleElement) {
+            lightTheme.disabled = document.documentElement.classList.value !== 'dark';
+        }
+        if (darkTheme && darkTheme instanceof HTMLStyleElement) {
+            darkTheme.disabled = document.documentElement.classList.value === 'dark';
+        }
     }
     return (
             <Navbar>
@@ -49,8 +56,8 @@ function Header() {
                             <MobileNavHeader>
                                 <NavbarLogo />
                                 <MobileNavToggle
-                                isOpen={isMobileMenuOpen}
-                                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                                    isOpen={isMobileMenuOpen}
+                                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                                 />
                             </MobileNavHeader>
                     

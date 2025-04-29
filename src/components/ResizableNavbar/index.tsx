@@ -131,7 +131,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
       )}
     >
       {items.map((item, idx) => (
-        <NavLink to={item.link} key={`link-${idx}`} className={({ isActive }) => isActive ? 'link-active hover:text-[#b5ff6d]' : 'link-inactive hover:text-[#b5ff6d]'}>
+        <NavLink to={item.link} key={`link-${idx}`} className={({ isActive }) => isActive ? 'link-active' : 'link-inactive'}>
             <div className="title-font">{item.name}</div>
         </NavLink>
       ))}
