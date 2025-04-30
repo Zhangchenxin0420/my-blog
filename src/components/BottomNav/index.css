@@ -1,0 +1,13 @@
+.bottomlink-active, .bottomlink-active:hover {
+    color: var(--dark-main-color);
+}
+.bottomlink-inactive, .bottomlink-inactive:hover {
+    color: #fff;
+}
+
+.bottomlink-dark-active, .bottomlink-dark-active:hover {
+    color: var(--light-main-color);
+}
+.bottomlink-dark-inactive, .bottomlink-dark-inactive:hover {
+    color: #fff;
+}

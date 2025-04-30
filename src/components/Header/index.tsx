@@ -6,12 +6,8 @@ import {
     NavItems,
     MobileNav,
     NavbarLogo,
-    NavbarButton,
     MobileNavHeader,
-    MobileNavToggle,
-    MobileNavMenu,
-  } from "@/components/ResizableNavbar/index.tsx";
-  import { useState } from "react";
+} from "@/components/ResizableNavbar/index.tsx";
 function Header() {
     const navItems = [
         {
@@ -27,7 +23,6 @@ function Header() {
           link: "interview",
         },
     ];
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const darkModeChange = () => {
         const root = document.documentElement;
         root.classList.toggle('dark');
@@ -42,58 +37,23 @@ function Header() {
     }
     return (
             <Navbar>
-                        <NavBody>
-                            <NavbarLogo />
-                            <NavItems items={navItems} />
-                            <div className="flex items-center gap-4">
-                                {/* <NavbarButton variant="secondary">Login</NavbarButton>
-                                <NavbarButton variant="primary">Book a call</NavbarButton> */}
-                                <div className='i-carbon-sun dark:i-carbon-moon cursor-pointer' onClick={darkModeChange}></div>
-                            </div>
-                        </NavBody>
+                <NavBody>
+                    <NavbarLogo />
+                    <NavItems items={navItems} />
+                    <div className="flex items-center gap-4">
+                        <div className='i-carbon-sun dark:i-carbon-moon cursor-pointer text-2xl' onClick={darkModeChange}></div>
+                    </div>
+                </NavBody>
                 
-                        <MobileNav>
-                            <MobileNavHeader>
-                                <NavbarLogo />
-                                <MobileNavToggle
-                                    isOpen={isMobileMenuOpen}
-                                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                                />
-                            </MobileNavHeader>
-                    
-                            <MobileNavMenu
-                                isOpen={isMobileMenuOpen}
-                                onClose={() => setIsMobileMenuOpen(false)}
-                            >
-                                {navItems.map((item, idx) => (
-                                    <a
-                                        key={`mobile-link-${idx}`}
-                                        href={item.link}
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="relative text-neutral-600 dark:text-neutral-300"
-                                    >
-                                        <span className="block">{item.name}</span>
-                                    </a>
-                                ))}
-                                <div className="flex w-full flex-col gap-4">
-                                    <NavbarButton
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        variant="primary"
-                                        className="w-full"
-                                    >
-                                        Login
-                                    </NavbarButton>
-                                    <NavbarButton
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        variant="primary"
-                                        className="w-full"
-                                    >
-                                        Book a call
-                                    </NavbarButton>
-                                </div>
-                            </MobileNavMenu>
-                        </MobileNav>
-                    </Navbar>
+                <MobileNav>
+                    <MobileNavHeader>
+                        <NavbarLogo />
+                        <div className="flex items-center gap-4">
+                            <div className='i-carbon-sun dark:i-carbon-moon cursor-pointer text-2xl' onClick={darkModeChange}></div>
+                        </div>
+                    </MobileNavHeader>
+                </MobileNav>
+            </Navbar>
     )
 }
 export default Header

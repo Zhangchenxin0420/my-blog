@@ -45,8 +45,7 @@ const Interview = () => {
   ]
     return(
       <div className='revealFx flex justify-center pt-[var(--nav-height)]'>
-        <div className='w-[1300px] flex justify-center'>
-          <div className="w-[250px] px-[20px] h-full overflow-y-scroll sticky top-[100px] docAside">
+          <div className="w-[250px] px-[20px] h-[calc(100vh_-_var(--nav-height))] overflow-y-scroll sticky top-[100px] docAside">
             {
               catalogueArr.map((item, idx) =>
                 <div key={`interview-${idx}`}>
@@ -65,7 +64,9 @@ const Interview = () => {
           <div className="markdown-body">
             <MarkdownRenderer content={mdContent} />
           </div>
-        </div>
+          <div className='fixed right-3.5 top-[80vh] rounded-[50%] p-3 bg-[var(--light-main-color)] flex justify-center items-center'>
+            <div className="i-carbon-menu text-2xl"></div>
+          </div>
       </div>
     )
   }

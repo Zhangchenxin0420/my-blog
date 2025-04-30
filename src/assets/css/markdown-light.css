@@ -301,6 +301,7 @@
     margin-bottom: 1rem;
     font-weight: 600;
     line-height: 1.25;
+    scroll-margin: 6rem;
   }
   
   .markdown-body h2 {

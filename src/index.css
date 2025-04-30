@@ -29,7 +29,9 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --nav-height: 96px
+  --nav-height: 96px;
+  --dark-main-color: #b5ff6d;
+  --light-main-color: #56af00;
 }
 * {
   box-sizing: border-box;
@@ -44,8 +46,8 @@ a:hover {
 }
 /* 整体宽度 */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px; /* 横向滚动条高度 */
+  width: 8px;
+  height: 8px; /* 横向滚动条高度 */
 }
 
 /* 轨道样式 */
@@ -75,6 +77,7 @@ a:hover {
   font-family: 'title-zhongwen';
 }
 body {
+  height: 100vh;
   margin: 0;
   place-items: center;
   min-width: 320px;
@@ -107,39 +110,58 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-/* @media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-} */
-
-
 .revealFx {
   mask-size: 0% 100%;
   mask-repeat: no-repeat;
   mask-image: linear-gradient(to right, rgb(0, 0, 0) 0, rgba(0, 0, 0, 0) 25%, transparent 50%);
   mask-position: 0 0;
-  filter: blur(10px);
-  animation: maskAnimation .4s ease-in forwards
+  /* filter: blur(10px); */
+  animation: maskAnimation 1.5s ease-in forwards;
 }
 @keyframes maskAnimation {
   to {
-    mask-size: 1000% 100%;
-    filter: blur(0);
+    mask-size: 10000% 100%;
+    /* filter: blur(0); */
   }
 }
+
 .max-screen {
-  max-width: 1280px;
-  padding-right : 2rem;
-  padding-left : 2rem;
-  padding-top : 6rem;
-  padding-bottom : 6rem;
-  margin : 0 auto
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1rem;
+  padding-left: 1rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+@media (min-width: 480px) {
+  .max-screen {
+      max-width: 480px;
+  }
+}
+@media (min-width: 640px) {
+  .max-screen {
+      max-width: 640px;
+  }
+}
+@media (min-width: 768px) {
+  .max-screen {
+      max-width: 768px;
+      padding-right : 1.5rem;
+      padding-left : 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .max-screen {
+      max-width: 1024px;
+      padding-right : 2rem;
+      padding-left : 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .max-screen {
+      max-width: 1280px;
+      padding-right : 2rem;
+      padding-left : 2rem;
+  }
 }

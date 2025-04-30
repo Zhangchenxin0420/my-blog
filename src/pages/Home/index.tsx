@@ -5,14 +5,14 @@ const Home = () => {
       <AuroraBackground>
         <div className='revealFx'>
           <div className="max-screen">
-            <div className='flex m-b items-center gap-2'>
-              <div className='i-carbon-face-wink text-[2rem] text-[#56af00] dark:text-[#b5ff6d]'></div>
+            <div className='flex m-b items-center gap-2 mb-8'>
+              <div className='i-carbon-face-wink text-[2rem] text-[var(--light-main-color)] dark:text-[var(--dark-main-color)]'></div>
               你好！我是张辰鑫，
             </div>
-            <div className='text-[3vw] lg:w-3/4 leading-[4vw]'>无限进步。<br />Crafting <span className='text-[#56af00] dark:text-[#b5ff6d]'>purpose driven experiences</span> that inspire & engage.</div>
+            <div className='text-5xl lg:w-3/4 leading-18'>无限进步。<br />Crafting <span className='text-[var(--light-main-color)] dark:text-[var(--dark-main-color)]'>purpose driven experiences</span> that inspire & engage.</div>
             <div className='mt-10 flex items-center gap-10'>
               <div className='h-[1px] w-full bg-[#191920] dark:bg-[#4d4d4d]'></div>
-              <div className='color-[#a9a9bd]'>I work with brands globally to build pixel-perfect, engaging, and accessible digital experiences that drive results and achieve business goals.</div>
+              <div className='color-[#a9a9bd] whitespace-nowrap'>是非进退难断，不断亦难；愿生有去处，苍有归途</div>
             </div>
             <div className='flex mt-10 justify-between'>
               <div className='flex gap-5'>

@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom"
 import './App.css'
 import Header from './components/Header'
+import BottomNav from './components/BottomNav'
 import Home from './pages/Home'
 import About from './pages/About'
 import Interview from './pages/Interview'
@@ -15,6 +16,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/interview" element={<Interview />} />
       </Routes>
+      <BottomNav/>
     </div>
   )
 }
