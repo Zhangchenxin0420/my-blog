@@ -159,7 +159,7 @@ const MarkdownRenderer: React.FC<Props> = ({ content }) => {
         <aside className='w-[250px] px-[20px] h-[calc(100vh_-_var(--nav-height))] overflow-y-scroll sticky top-[100px] tocAside'>
             {toc.length > 0 && renderToc()}
         </aside>
-        <div className='fixed right-3.5 top-[70vh] rounded-[50%] p-3 bg-[var(--light-main-color)] flex justify-center items-center'>
+        <div className='tocAsideOpenMenu fixed hidden right-3.5 top-[70vh] rounded-[50%] p-3 bg-[var(--light-main-color)] flex justify-center items-center'>
           <div className="i-carbon-menu text-2xl"></div>
         </div>
     </div>

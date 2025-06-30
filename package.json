@@ -16,6 +16,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.7.4",
     "github-markdown-css": "^5.8.1",
+    "gsap": "^3.13.0",
     "highlight.js": "^11.11.1",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0",

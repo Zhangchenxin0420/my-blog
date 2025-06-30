@@ -64,7 +64,7 @@ const Interview = () => {
           <div className="markdown-body">
             <MarkdownRenderer content={mdContent} />
           </div>
-          <div className='fixed right-3.5 top-[80vh] rounded-[50%] p-3 bg-[var(--light-main-color)] flex justify-center items-center'>
+          <div className='docAsideOpenMenu fixed hidden right-3.5 top-[80vh] rounded-[50%] p-3 bg-[var(--light-main-color)] flex justify-center items-center'>
             <div className="i-carbon-menu text-2xl"></div>
           </div>
       </div>

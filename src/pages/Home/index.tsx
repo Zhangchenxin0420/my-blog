@@ -1,5 +1,6 @@
 import ScrollVelocity from '../../components/ScrollVelocity';
 import { AuroraBackground } from '../../components/AuroraBackground';
+import SplitText from '../../components/SplitText';
 const Home = () => {
     return(
       <AuroraBackground>
@@ -7,7 +8,18 @@ const Home = () => {
           <div className="max-screen">
             <div className='flex m-b items-center gap-2 mb-8'>
               <div className='i-carbon-face-wink text-[2rem] text-[var(--light-main-color)] dark:text-[var(--dark-main-color)]'></div>
-              你好！我是张辰鑫，
+              <SplitText
+                text="你好！我是张辰鑫"
+                className="text-2xl font-semibold text-center"
+                duration={1}
+                ease="elastic.out(1, 0.3)"
+                splitType="chars"
+                from={{ opacity: 0, y: 40 }}
+                to={{ opacity: 1, y: 0 }}
+                threshold={0.1}
+                rootMargin="-100px"
+                textAlign="center"
+              />
             </div>
             <div className='text-5xl lg:w-3/4 leading-18'>无限进步。<br />Crafting <span className='text-[var(--light-main-color)] dark:text-[var(--dark-main-color)]'>purpose driven experiences</span> that inspire & engage.</div>
             <div className='mt-10 flex items-center gap-10'>

@@ -2,12 +2,18 @@
     .tocAside {
         display: none;
     }
+    .tocAsideOpenMenu {
+        display: flex;
+    }
 }
 @media (max-width: 1050px) {
     .docAside {
         display: none;
     }
-    /* .mdContent {
-        width: 100%;
-    } */
+    .docAsideOpenMenu {
+        display: flex;
+    }
+    .mdContent {
+        padding-bottom: 6rem;
+    }
 }
