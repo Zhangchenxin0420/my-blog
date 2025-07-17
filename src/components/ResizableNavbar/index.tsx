@@ -109,7 +109,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         minWidth: "800px",
       }}
       className={cn(
-        "relative z-[60] mx-auto hidden w-full max-w-7xl flex-row items-center justify-between self-start rounded-full bg-transparent px-4 py-2 lg:flex dark:bg-transparent",
+        "relative z-[60] mx-auto hidden w-full max-w-7xl flex-row items-center justify-between self-start rounded-full bg-transparent px-6 py-4 lg:flex dark:bg-transparent",
         visible && "bg-white/80 dark:bg-neutral-950/80",
         className,
       )}
@@ -227,7 +227,7 @@ export const MobileNavToggle = ({
 export const NavbarLogo = () => {
   return (
     <div className="title-font">
-        <ShinyText text="ZCX" disabled={false} speed={3} />
+        <img className="w-24 dark:invert" src="src/assets/logo/logo_b.png" alt="" />
     </div>
   );
 };

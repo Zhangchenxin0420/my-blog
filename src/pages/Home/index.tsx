@@ -9,10 +9,11 @@ const Home = () => {
             <div className='flex m-b items-center gap-2 mb-8'>
               <div className='i-carbon-face-wink text-[2rem] text-[var(--light-main-color)] dark:text-[var(--dark-main-color)]'></div>
               <SplitText
-                text="你好！我是张辰鑫"
+                text="你好，我是张辰鑫!"
                 className="text-2xl font-semibold text-center"
-                duration={1}
-                ease="elastic.out(1, 0.3)"
+                delay={100}
+                duration={0.6}
+                ease="power3.out"
                 splitType="chars"
                 from={{ opacity: 0, y: 40 }}
                 to={{ opacity: 1, y: 0 }}
@@ -38,7 +39,7 @@ const Home = () => {
           </div>
           <div className='relative w-screen'>
             <ScrollVelocity
-              texts={['React * Vue * JavaScript * TypeScript * HTML * CSS *']} 
+              texts={['React ✦ Vue ✦ JavaScript ✦ TypeScript ✦ HTML ✦ CSS ✦']} 
               velocity={100}
               className="text-[#dbdbdb] dark:text-[#303030] text-[3rem]"
             />
