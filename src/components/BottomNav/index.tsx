@@ -8,11 +8,6 @@ function BottomNav(){
           icon: 'i-carbon-home'
         },
         {
-          name: "关于我",
-          link: "about",
-          icon: 'i-carbon-face-wink'
-        },
-        {
           name: "面试题",
           link: "interview",
           icon: 'i-carbon-container-image'

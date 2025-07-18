@@ -1,11 +1,12 @@
 import React from 'react';
 import './index.css'
 import MarkdownRenderer from '../../components/MarkdownRenderer';
+import docPath from "./pathConfig.json"
 
 const Interview = () => {
   const [mdContent, setMdContent] = React.useState('')
   React.useEffect(() => {
-      fetch("/src/assets/docs/before-interview/process.md")
+      fetch("/src/assets/docs/algorithm/Algorithm.md")
           .then(res => res.text() )
           .then(text => {
             if (typeof text === 'string') {
@@ -22,32 +23,11 @@ const Interview = () => {
             }
           });
   }
-  const catalogueArr = [
-    {
-      label: '面试准备',
-      path: '/before-interview',
-      children: [
-        {label: '了解面试流程', path: '/process.md'},
-        {label: '分析JD招聘要求', path: '/jd.md'},
-        {label: '正确写简历', path: '/write-resume.md'},
-        {label: '如何投递简历', path: '/post-resume.md'},
-      ]
-    },
-    {
-      label: '笔试',
-      path: '/written-exam',
-      children: [
-        {label: '数据结构和算法', path: '/algorithm.md'},
-        {label: 'JS手写代码', path: '/JS-writing.md'},
-        {label: 'JS读代码', path: '/JS-reading.md'},
-      ]
-    }
-  ]
     return(
       <div className='revealFx flex justify-center pt-[var(--nav-height)]'>
           <div className="w-[250px] px-[20px] h-[calc(100vh_-_var(--nav-height))] overflow-y-scroll sticky top-[100px] docAside">
             {
-              catalogueArr.map((item, idx) =>
+              docPath.map((item, idx) =>
                 <div key={`interview-${idx}`}>
                   <div className='font-bold mb-2'>{item.label}</div>
                   <ul>
