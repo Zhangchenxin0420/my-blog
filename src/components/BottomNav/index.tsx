@@ -14,7 +14,7 @@ function BottomNav(){
         },
     ];
     return(
-        <div className="min-[64rem]:hidden bottom-nav fixed bottom-0 dark:bg-[rgba(11,11,13,.7)] w-full backdrop-blur-[12px] flex justify-around">
+        <div className="min-[64rem]:hidden bottom-nav fixed bottom-0 dark:bg-[rgba(11,11,13,.7)] w-lvw backdrop-blur-[12px] flex justify-around">
             {
                 navItems.map((item, index) => (
                     <NavLink to={item.link} key={`link-${index}`} className={({ isActive }) => isActive ? '!text-[var(--light-main-color)] dark:!text-[var(--dark-main-color)]' : 'dark:!text-white'}>

@@ -15,6 +15,10 @@ function Header() {
           link: "",
         },
         {
+          name: "Blog",
+          link: "Blog",
+        },
+        {
           name: "面试题",
           link: "interview",
         },

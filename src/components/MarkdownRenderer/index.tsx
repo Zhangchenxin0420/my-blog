@@ -155,7 +155,7 @@ const MarkdownRenderer: React.FC<Props> = ({ content }) => {
   );
   return (
     <div className="markdown-container flex relative">
-        <article className='w-[100%] max-w-[800px] p-7 mdContent' dangerouslySetInnerHTML={{ __html: htmlContent }} />
+        <article className='w-[100vw] max-w-[800px] p-7 mdContent' dangerouslySetInnerHTML={{ __html: htmlContent }} />
         <aside className='w-[250px] px-[20px] h-[calc(100vh_-_var(--nav-height))] overflow-y-scroll sticky top-[100px] tocAside'>
             {toc.length > 0 && renderToc()}
         </aside>

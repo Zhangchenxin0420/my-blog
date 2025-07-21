@@ -84,6 +84,7 @@ body {
   min-height: 100vh;
   color: #fff;
   font-family: 'text-zhongwen';
+  overflow-x: hidden;
 }
 
 h1 {
